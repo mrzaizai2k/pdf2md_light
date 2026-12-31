@@ -1,0 +1,2 @@
+set -e; cd "$(dirname "$0")/.."; P=i686-w64-mingw32; $P-windres -c 65001 app.rc app.o
+$P-g++ -O2 -s -static -mwindows -std=c++17 -march=i686 -mstackrealign -D_WIN32_WINNT=0x0601 -I../mupdf/include core.cpp gui.cpp app.o ../bw/libmupdf.a ../bw/libmupdf-third.a -lcomctl32 -lcomdlg32 -lshell32 -lgdi32 -o PDFsangMarkdown.exe -Wl,--major-subsystem-version,6,--minor-subsystem-version,1,--large-address-aware,--gc-sections
